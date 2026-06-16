@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Plus, BookOpen, Building2, MapPin, Users } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, CartesianGrid } from "recharts";
 import SermonForm from "@/components/SermonForm";
+import { buildImageUrl } from "@/components/SermonImageUpload";
 import { format, parse } from "date-fns";
 
 function Stat({ label, value, icon: Icon, testId }) {
@@ -147,14 +148,29 @@ export default function Dashboard() {
             <ul className="divide-y divide-border">
               {recent.map((s) => (
                 <li key={s.id} className="py-4 flex items-start justify-between gap-6" data-testid={`recent-sermon-${s.id}`}>
-                  <div className="min-w-0">
-                    <div className="font-serif text-xl leading-tight">{s.title}</div>
-                    <div className="text-sm text-muted-foreground mt-1">
-                      {s.church} · {s.city}, {s.state}
+                  <div className="flex items-start gap-4 min-w-0">
+                    {s.image_path ? (
+                      <img
+                        src={buildImageUrl(s.image_path)}
+                        alt=""
+                        className="w-14 h-14 object-cover rounded-sm border border-border flex-shrink-0"
+                      />
+                    ) : (
+                      <div className="w-14 h-14 rounded-sm border border-border bg-muted/40 flex items-center justify-center flex-shrink-0">
+                        <span className="font-serif text-2xl text-muted-foreground/40">
+                          {(s.title || "?").trim().charAt(0).toUpperCase()}
+                        </span>
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <div className="font-serif text-xl leading-tight">{s.title}</div>
+                      <div className="text-sm text-muted-foreground mt-1">
+                        {s.church} · {s.city}, {s.state}
+                      </div>
+                      {s.scripture ? (
+                        <div className="text-xs font-mono text-accent mt-1.5">{s.scripture}</div>
+                      ) : null}
                     </div>
-                    {s.scripture ? (
-                      <div className="text-xs font-mono text-accent mt-1.5">{s.scripture}</div>
-                    ) : null}
                   </div>
                   <div className="text-xs tracking-[0.2em] uppercase text-muted-foreground whitespace-nowrap pt-1">
                     {format(parse(s.date, "yyyy-MM-dd", new Date()), "MMM d, yyyy")}

@@ -10,6 +10,7 @@ import { CalendarIcon } from "lucide-react";
 import { format, parse } from "date-fns";
 import { api, formatApiErrorDetail } from "@/lib/api";
 import { toast } from "sonner";
+import SermonImageUpload from "@/components/SermonImageUpload";
 
 const US_STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
 
@@ -23,6 +24,7 @@ const empty = {
   series: "",
   attendance: 0,
   notes: "",
+  image_path: "",
 };
 
 export default function SermonForm({ open, onOpenChange, sermon, onSaved }) {
@@ -72,6 +74,13 @@ export default function SermonForm({ open, onOpenChange, sermon, onSaved }) {
           </DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-2">
+          <div className="md:col-span-2 space-y-1.5">
+            <Label className="text-xs tracking-[0.18em] uppercase text-muted-foreground">Sermon Graphic</Label>
+            <SermonImageUpload
+              value={form.image_path}
+              onChange={(p) => set("image_path", p)}
+            />
+          </div>
           <div className="md:col-span-2 space-y-1.5">
             <Label className="text-xs tracking-[0.18em] uppercase text-muted-foreground">Sermon Title</Label>
             <Input

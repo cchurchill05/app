@@ -1,0 +1,35 @@
+{
+  "summary": "Iteration 2: Sermon-graphic upload feature fully verified end-to-end. All 13 backend pytest tests passed (upload success, non-image rejected with 400, >5MB rejected with 400, missing-auth 401, file download via both ?auth query and Bearer header, per-user isolation returns 404, sermon CRUD persists image_path). Frontend Playwright covered: SermonForm dropzone present at top with correct testids, file picker upload shows preview + Replace + X buttons, new sermon row appears on /sermons with 80px thumbnail (data-testid=sermon-thumb-<id>), thumbnails on dashboard 'Latest entries' load at 56px (no broken images), removing image via X persists empty image_path and falls back to initial-letter swatch, drag-and-drop onto dropzone successfully uploads (preview shows). Previously verified MVP (auth, CRUD, stats, search, export) not retested per request.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "All dialogs (SermonForm, delete confirm)", "issues": ["Radix DialogContent missing aria-describedby — generates React warning in console (non-blocking, but improves a11y if fixed by adding a <DialogDescription>)"]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_sermon_image.py",
+    "/app/test_reports/pytest/sermon_image_results.xml"
+  ],
+  "action_items": [
+    "Optional: add <DialogDescription> (or aria-describedby) inside SermonForm and AlertDialog to silence Radix a11y warning"
+  ],
+  "critical_code_review_comments": [
+    "buildImageUrl embeds the JWT directly in the <img src> URL — token will be visible in browser history, network referer logs, and any HTML caches. Consider rotating to a short-lived signed URL or using fetch+blob for thumbnails.",
+    "/api/uploads/sermon-image reads the whole file into memory before length check — a malicious 1GB upload would still be buffered. Consider streaming with a running byte counter and aborting early.",
+    "put_object/get_object are synchronous requests inside async FastAPI handlers — under load they block the event loop. Consider using httpx.AsyncClient or running in a threadpool.",
+    "Storage 403-retry path in put_object/get_object will crash with TypeError if init_storage() returns None on retry (key=None passed in headers). Add a None-guard after re-init.",
+    "File model has soft-delete flag is_deleted but no endpoint exposes deletion; orphaned files accumulate when a sermon's image is replaced or removed.",
+    "Content-Type for /api/uploads is trusted from the multipart header; magic-number/sniffing would be safer (e.g. python-magic) to reject mislabeled binaries."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_sermon_image.py (new)"
+  ],
+  "success_rate": { "backend": "100% (13/13)", "frontend": "100%" },
+  "test_credentials": "pastor@example.com / sermon123 (seeded)",
+  "seed_data_creation": "Test sermon 'TEST UI Sermon With Image' was created and then deleted during UI test; secondary user TEST_other_user@example.com created (used for cross-user 404 check) — left in DB.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Sermon image upload + storage round-trip is solid. /api/files/{path:path} accepts auth via either Authorization header OR ?auth= query param. Token stored in localStorage key 'sermon_tracker_token'. Backend uses Emergent object storage at https://integrations.emergentagent.com/objstore (init via EMERGENT_LLM_KEY). data-testids: sermon-image-dropzone, sermon-image-file, sermon-image-preview, sermon-image-replace, sermon-image-remove, sermon-thumb-<id>."
+}

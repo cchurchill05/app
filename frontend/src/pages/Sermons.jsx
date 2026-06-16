@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Plus, Search, CalendarIcon, Download, Printer, Pencil, Trash2, X } from "lucide-react";
 import SermonForm from "@/components/SermonForm";
+import { buildImageUrl } from "@/components/SermonImageUpload";
 import { format, parse } from "date-fns";
 import { toast } from "sonner";
 
@@ -232,25 +233,41 @@ export default function Sermons() {
                       <div className="col-span-12 sm:col-span-2 text-xs tracking-[0.2em] uppercase text-muted-foreground pt-1">
                         {format(parse(s.date, "yyyy-MM-dd", new Date()), "MMM d")}
                       </div>
-                      <div className="col-span-12 sm:col-span-7">
-                        <div className="font-serif text-2xl leading-tight">{s.title}</div>
-                        <div className="text-sm text-muted-foreground mt-1.5">
-                          {s.church} · {s.city}, {s.state}
+                      <div className="col-span-12 sm:col-span-7 flex gap-4">
+                        {s.image_path ? (
+                          <img
+                            src={buildImageUrl(s.image_path)}
+                            alt=""
+                            className="w-20 h-20 object-cover rounded-sm border border-border flex-shrink-0"
+                            data-testid={`sermon-thumb-${s.id}`}
+                          />
+                        ) : (
+                          <div className="w-20 h-20 rounded-sm border border-border bg-muted/40 flex items-center justify-center flex-shrink-0">
+                            <span className="font-serif text-3xl text-muted-foreground/40">
+                              {(s.title || "?").trim().charAt(0).toUpperCase()}
+                            </span>
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="font-serif text-2xl leading-tight">{s.title}</div>
+                          <div className="text-sm text-muted-foreground mt-1.5">
+                            {s.church} · {s.city}, {s.state}
+                          </div>
+                          <div className="flex flex-wrap gap-3 mt-2 text-xs">
+                            {s.scripture ? (
+                              <span className="font-mono text-accent">{s.scripture}</span>
+                            ) : null}
+                            {s.series ? (
+                              <span className="text-muted-foreground">Series: {s.series}</span>
+                            ) : null}
+                            {s.attendance ? (
+                              <span className="text-muted-foreground">{s.attendance} attended</span>
+                            ) : null}
+                          </div>
+                          {s.notes ? (
+                            <p className="text-sm text-foreground/80 mt-2 line-clamp-2 max-w-2xl">{s.notes}</p>
+                          ) : null}
                         </div>
-                        <div className="flex flex-wrap gap-3 mt-2 text-xs">
-                          {s.scripture ? (
-                            <span className="font-mono text-accent">{s.scripture}</span>
-                          ) : null}
-                          {s.series ? (
-                            <span className="text-muted-foreground">Series: {s.series}</span>
-                          ) : null}
-                          {s.attendance ? (
-                            <span className="text-muted-foreground">{s.attendance} attended</span>
-                          ) : null}
-                        </div>
-                        {s.notes ? (
-                          <p className="text-sm text-foreground/80 mt-2 line-clamp-2 max-w-2xl">{s.notes}</p>
-                        ) : null}
                       </div>
                       <div className="col-span-12 sm:col-span-3 flex sm:justify-end gap-1 no-print opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
                         <Button
