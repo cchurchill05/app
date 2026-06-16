@@ -191,6 +191,8 @@ def put_object(path: str, data: bytes, content_type: str) -> dict:
         global _storage_key
         _storage_key = None
         key = init_storage()
+        if not key:
+            raise HTTPException(status_code=503, detail="Storage unavailable")
         resp = requests.put(
             f"{STORAGE_URL}/objects/{path}",
             headers={"X-Storage-Key": key, "Content-Type": content_type},
@@ -212,6 +214,8 @@ def get_object(path: str) -> tuple[bytes, str]:
         global _storage_key
         _storage_key = None
         key = init_storage()
+        if not key:
+            raise HTTPException(status_code=503, detail="Storage unavailable")
         resp = requests.get(
             f"{STORAGE_URL}/objects/{path}",
             headers={"X-Storage-Key": key}, timeout=60,
