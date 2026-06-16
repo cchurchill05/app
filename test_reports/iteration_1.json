@@ -1,0 +1,26 @@
+{
+  "summary": "First-finish smoke test for Sermon Tracker. Backend auth, sermons CRUD, stats, CSV export verified via curl. Frontend critical flow (login -> dashboard -> create sermon -> sermons page -> search -> delete -> logout -> protected route redirect) verified via Playwright. All passed.",
+  "tested_scope": ["backend", "frontend", "auth", "integration"],
+  "passed": [
+    "POST /api/auth/login with seeded creds returns 200 + token + user",
+    "GET /api/sermons/stats returns 200 with total, unique_churches, unique_states, top_churches, by_state, by_month",
+    "GET /api/sermons returns 200 list of sermons for authed user",
+    "GET /api/sermons/stats without auth returns 401 (protected)",
+    "GET /api/sermons/export returns 200 text/csv with proper header row",
+    "Frontend /login: login with pastor@example.com/sermon123 succeeds and lands on / (dashboard)",
+    "Dashboard greeting 'Good day, Pastor.' and 4 stat cards (Sermons, Churches, States, Heard by) render",
+    "'Sermons by month' bar chart, 'Top churches' list, and 'Latest entries' render",
+    "Dashboard 'Log a sermon' opens SermonForm dialog; create new sermon with all fields succeeds and appears in dashboard",
+    "Navigating to /sermons via nav-sermons shows the new entry",
+    "search-input filters list in real time and shows the matching new entry",
+    "delete-sermon-<id> opens AlertDialog and delete-confirm removes the entry",
+    "logout-button clears auth and redirects to /login",
+    "Visiting /sermons while unauthenticated redirects to /login",
+    "No console errors during the full flow"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true
+}
