@@ -1,0 +1,87 @@
+{
+  "theme": "light",
+  "archetype": "Organic & Earthy",
+  "design_philosophy": "A digital journal for ministry. Grounded, tactile, and calm. Evokes the feeling of parchment, stone, and focused study, while remaining a highly functional dashboard. We use high contrast serif headings paired with clean utilitarian sans-serif for data. No generic gradients or heavy drop shadows; instead, rely on flat colors, 1px borders, and negative space.",
+  "typography": {
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Work Sans",
+      "mono": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl tracking-tight leading-none font-medium",
+      "h2": "text-2xl sm:text-3xl tracking-tight leading-tight font-medium",
+      "h3": "text-xl sm:text-2xl tracking-tight leading-snug font-medium",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-muted-foreground",
+      "overline": "text-xs tracking-[0.2em] uppercase text-muted-foreground font-semibold"
+    },
+    "instructions_to_main_agent": "Import these fonts via Google Fonts in index.html. Apply 'Cormorant Garamond' to all headings (h1-h6) and 'Work Sans' to the body. Never use Inter."
+  },
+  "colors": {
+    "css_variables": {
+      "--background": "40 20% 97%",
+      "--foreground": "120 10% 15%",
+      "--card": "40 20% 95%",
+      "--card-foreground": "120 10% 15%",
+      "--popover": "40 20% 97%",
+      "--popover-foreground": "120 10% 15%",
+      "--primary": "132 11% 33%",
+      "--primary-foreground": "40 20% 97%",
+      "--secondary": "30 15% 90%",
+      "--secondary-foreground": "120 10% 15%",
+      "--muted": "40 15% 90%",
+      "--muted-foreground": "120 5% 45%",
+      "--accent": "10 45% 55%",
+      "--accent-foreground": "0 0% 100%",
+      "--border": "40 15% 85%",
+      "--input": "40 15% 85%",
+      "--ring": "132 11% 33%",
+      "--radius": "0.125rem"
+    },
+    "palette_description": "Bone-white and sand base, deep moss green primary actions, terracotta accents for important badges/charts. Very low saturation across the board.",
+    "instructions_to_main_agent": "Overwrite the default Shadcn root variables in index.css with these exact HSL values. Keep the --radius very small (0.125rem) to mimic sharp paper cuts/books rather than rounded app cards."
+  },
+  "spacing_and_layout": {
+    "general": "Generous spacing. Use p-8 to p-12 for page wrappers. Elements should never touch the edges.",
+    "dashboard_grid": "Use Mode B: Control Room Grid. Base grid-cols-1 md:grid-cols-3 lg:grid-cols-4. Gap should be gap-6. Use col-span-2 row-span-2 for the main chart, col-span-1 for summary widgets.",
+    "surfaces": "Flat, tactile style. Cards should have bg-card border border-border and absolutely NO box-shadow. This creates an editorial, print-like aesthetic.",
+    "instructions_to_main_agent": "Do not apply shadow-sm or shadow-md to Shadcn Card components. Override them to remove shadow. Apply liberal padding."
+  },
+  "components": {
+    "buttons": "Solid primary background, sharp corners (rounded-sm). Hover state must be darker or lighter green with clear text contrast.",
+    "inputs": "bg-transparent or bg-card, border-border. Focus state must ring with ring-primary.",
+    "cards": "Remove shadows. Use 1px border. Internal padding must be p-6 or p-8.",
+    "navigation": "Sticky top nav. Background MUST use backdrop-blur-md bg-background/80 with a 1px border-b.",
+    "tables_lists": "Clean, generous row heights. border-b for rows, no vertical borders.",
+    "charts": "Use Recharts (Shadcn charts). Colors should map to Primary (Deep Green) and Accent (Terracotta)."
+  },
+  "motion": {
+    "hover": "Subtle translate-y-[-1px] for cards, fast background color fades for buttons (transition-colors duration-200).",
+    "page_transitions": "Staggered fade-in for dashboard widgets.",
+    "instructions_to_main_agent": "Ensure animations respect prefers-reduced-motion."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Stroke width 1.5, slightly oversized for a more deliberate, illustrative feel.",
+    "instructions_to_main_agent": "Use lucide-react (already installed). Use standard icons but style them with text-primary or text-muted-foreground depending on context."
+  },
+  "media": {
+    "image_urls": {
+      "auth_background": {
+        "url": "https://images.unsplash.com/photo-1473177104440-ffee2f376098?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwyfHxzdG9uZSUyMGNodXJjaCUyMGFyY2hpdGVjdHVyZSUyMGludGVyaW9yfGVufDB8fHx8MTc4MTYyNDA0N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Empty stone church cathedral interior. Use as half-screen or background for the login/register page with a heavy white/sand overlay (bg-background/80 backdrop-blur-sm) to keep the earthy texture without sacrificing text readability."
+      },
+      "dashboard_hero_accent": {
+        "url": "https://images.unsplash.com/photo-1529589941132-43606325dfb4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwxfHxvcGVuJTIwYW50aXF1ZSUyMGJvb2slMjB3YXJtJTIwbGlnaHRpbmd8ZW58MHx8fHwxNzgxNjI0MDQ3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Opened book on brown textile. Can be used in a welcome banner or empty state for the sermon list."
+      }
+    },
+    "instructions_to_main_agent": "Use the auth_background image for the login and registration split-screen design. Ensure text placed over any image has sufficient contrast or uses the appropriate backdrop-blur overlays."
+  },
+  "accessibility_and_testing": {
+    "data_testid": "ALL interactive elements (buttons, inputs, filters, table rows) MUST have a kebab-case data-testid attribute based on their role (e.g., data-testid='login-submit-button', data-testid='sermon-search-input').",
+    "contrast": "Text over backgrounds must meet APCA or WCAG AA standards. Primary buttons must have white text."
+  }
+}
